@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Base Científica · Catálogo de Muestras</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🪐 Catálogo de Muestras Planetarias</h1>
+      <nav>
+        <label for="transport">API a usar:</label>
+        <select id="transport">
+          <option value="rest">REST (/api/samples)</option>
+          <option value="graphql">GraphQL (/graphql)</option>
+        </select>
+        <a href="/docs" target="_blank">Swagger</a>
+        <a href="/graphql" target="_blank">Apollo Sandbox</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2 id="form-title">Nueva muestra</h2>
+        <form id="sample-form">
+          <input type="hidden" id="sample-id" />
+          <label>Título <input id="title" required maxlength="120" /></label>
+          <label>Descripción <textarea id="description" required maxlength="1000"></textarea></label>
+          <label>Estado
+            <select id="status">
+              <option>Quarantined</option>
+              <option>Scanning</option>
+              <option>Cataloged</option>
+              <option>Decommissioned</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend>Propiedades detectadas</legend>
+            <label class="inline"><input type="checkbox" name="properties" value="Radioactive" /> Radioactive</label>
+            <label class="inline"><input type="checkbox" name="properties" value="Organic" /> Organic</label>
+            <label class="inline"><input type="checkbox" name="properties" value="Crystalline" /> Crystalline</label>
+            <label class="inline"><input type="checkbox" name="properties" value="Volatile" /> Volatile</label>
+          </fieldset>
+          <label>Fecha de recolección <input id="collectedAt" type="datetime-local" required /></label>
+          <label>Sector / bioma
+            <select id="sector">
+              <option value="CraterNorte">Cráter Norte</option>
+              <option value="SubsueloAlpha">Subsuelo Alpha</option>
+              <option value="ZonaAbisal">Zona Abisal</option>
+            </select>
+          </label>
+          <div class="actions">
+            <button type="submit" id="submit-btn">Crear</button>
+            <button type="button" id="cancel-btn" class="secondary" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card wide">
+        <h2>Muestras</h2>
+        <form id="filter-form" class="filters">
+          <input id="f-search" placeholder="Buscar texto…" />
+          <select id="f-status">
+            <option value="">Todos los estados</option>
+            <option>Quarantined</option><option>Scanning</option>
+            <option>Cataloged</option><option>Decommissioned</option>
+          </select>
+          <select id="f-sector">
+            <option value="">Todos los sectores</option>
+            <option value="CraterNorte">Cráter Norte</option>
+            <option value="SubsueloAlpha">Subsuelo Alpha</option>
+            <option value="ZonaAbisal">Zona Abisal</option>
+          </select>
+          <select id="f-property">
+            <option value="">Cualquier propiedad</option>
+            <option>Radioactive</option><option>Organic</option>
+            <option>Crystalline</option><option>Volatile</option>
+          </select>
+          <button type="submit">Filtrar</button>
+        </form>
+        <table>
+          <thead>
+            <tr><th>Título</th><th>Estado</th><th>Propiedades</th><th>Recolección</th><th>Sector</th><th></th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" hidden>No hay muestras registradas.</p>
+      </section>
+
+      <section class="card full">
+        <h2>Consola de la última petición</h2>
+        <pre id="console">Aún no se ha realizado ninguna petición.</pre>
+      </section>
+    </main>
+
+    <div id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
